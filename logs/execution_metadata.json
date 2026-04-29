@@ -1,0 +1,61 @@
+{
+  "study_title": "Oracle-to-BigQuery Migration Decision Framework: A Controlled Benchmark on Latency, Cost-Efficiency, and Architectural Thresholds for Retail Mall Membership Systems in Jakarta",
+  "experiment_version": "v11",
+  "run_date_range": {
+    "start": "2025-XX-XX",
+    "end":   "2025-XX-XX"
+  },
+  "platforms": {
+    "oracle": {
+      "product": "Oracle Autonomous Database",
+      "version": "19c",
+      "region":  "ap-jakarta-1 (Jakarta, Indonesia)",
+      "tier":    "Always Free",
+      "compute": "1 OCPU, 20 GB storage ceiling",
+      "network": "VCN Private Endpoint"
+    },
+    "bigquery": {
+      "product": "Google BigQuery",
+      "version": "On-Demand Serverless",
+      "region":  "asia-southeast2 (Jakarta, Indonesia)",
+      "tier":    "Sandbox",
+      "compute": "Platform-managed elastic (no slot reservation)",
+      "network": "Private Google Access"
+    }
+  },
+  "experimental_protocol": {
+    "trials_per_query":         30,
+    "warm_up_runs":             1,
+    "oracle_cooldown_seconds":  10,
+    "bigquery_cooldown_seconds": 5,
+    "oracle_cache_flush":       "DBMS_RESULT_CACHE.FLUSH + DBMS_SHARED_POOL.PURGE",
+    "bigquery_cache_disable":   "useQueryCache: false (Job config)",
+    "timing_oracle":            "Oracle SQL Workshop elapsed time (server-side)",
+    "timing_bigquery":          "BigQuery Jobs API (job.ended - job.started)",
+    "concurrent_workload":      false,
+    "write_activity_during_benchmark": false
+  },
+  "dataset": {
+    "source":          "Real Jakarta retail mall membership management system",
+    "scale":           "250,000–300,000 records (transactions table)",
+    "date_range":      "2023-01-01 to 2025-06-30",
+    "oracle_scan_size":"38–58 MB per query (after partition pruning)",
+    "bigquery_scan_size": "1.2–3.8 GB per query"
+  },
+  "query_taxonomy": {
+    "SA": ["Q01", "Q06", "Q07"],
+    "JA": ["Q02", "Q04", "Q05", "Q08"],
+    "MJ": ["Q03", "Q09", "Q10"],
+    "SQ": ["Q11", "Q12", "Q13"],
+    "WF": ["Q14", "Q15", "Q16"]
+  },
+  "total_executions": 960,
+  "statistical_tests": {
+    "normality":             "Shapiro-Wilk (per platform per query, n=30)",
+    "primary_test":          "Welch's independent t-test (unequal variance)",
+    "correction":            "Holm-Bonferroni (15 pairwise comparisons)",
+    "effect_size":           "Cohen's d",
+    "significance_level":   0.05
+  },
+  "notes": "Original dataset is confidential. Synthetic dataset with identical statistical properties is provided via dataset/synthetic/generate_synthetic.py. All timing values in oracle_raw_results.csv and bigquery_raw_results.csv are server-side elapsed times (not client wall-clock)."
+}

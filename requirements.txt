@@ -1,0 +1,26 @@
+# Python dependencies for Oracle-to-BigQuery Benchmark
+# Install: pip install -r requirements.txt
+
+# Database drivers
+oracledb>=2.0.0
+google-cloud-bigquery>=3.10.0
+
+# Data processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Statistics
+scipy>=1.11.0
+statsmodels>=0.14.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Utilities
+pyyaml>=6.0
+tqdm>=4.65.0
+
+# Jupyter (for notebooks)
+jupyter>=1.0.0
+ipykernel>=6.0.0

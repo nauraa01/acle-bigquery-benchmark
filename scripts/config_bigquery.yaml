@@ -1,0 +1,20 @@
+# config_bigquery.yaml — BigQuery connection template
+# Copy to config_bigquery_local.yaml and fill in your values.
+# config_bigquery_local.yaml is gitignored — never commit credentials.
+# Authentication: use `gcloud auth application-default login`
+# or set GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account-key.json
+
+project:   "your-gcp-project-id"
+dataset:   "benchmark_dataset"
+location:  "asia-southeast2"
+
+# Billing model used in this study
+billing_model: "on_demand"      # Options: on_demand | editions_standard | editions_enterprise
+
+# Cache setting — must match script enforcement
+use_query_cache: false
+
+# Metadata (used in output logs)
+region:  "asia-southeast2 (Jakarta)"
+version: "BigQuery On-Demand Serverless"
+tier:    "Sandbox (10 GB free storage, 1 TB/month free query processing)"

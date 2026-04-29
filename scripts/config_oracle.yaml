@@ -1,0 +1,16 @@
+# config_oracle.yaml — Oracle ADB connection template
+# Copy to config_oracle_local.yaml and fill in your values.
+# config_oracle_local.yaml is gitignored — never commit credentials.
+
+# Oracle ADB connection details
+host:     "your-adb-hostname.adb.ap-jakarta-1.oraclecloudapps.com"
+port:     1521
+service:  "your_service_name_high"   # _high / _medium / _low depending on workload
+user:     "your_schema_user"
+password: ""  # LEAVE EMPTY HERE — set via environment variable ORACLE_PASSWORD
+dsn:      "your-adb-hostname.adb.ap-jakarta-1.oraclecloudapps.com:1521/your_service_name_high"
+
+# Metadata (used in output logs)
+region:   "ap-jakarta-1"
+version:  "Oracle 19c Autonomous"
+tier:     "Always Free (1 OCPU, 20 GB)"

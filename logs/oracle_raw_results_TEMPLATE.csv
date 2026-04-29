@@ -1,0 +1,3 @@
+query_id,trial,elapsed_s,elapsed_ms,row_count,timestamp
+Q01,1,,,,"REPLACE WITH ACTUAL MEASUREMENTS — see scripts/run_oracle_benchmark.py"
+Q01,2,,,,"Run the benchmark script to populate this file automatically."
